@@ -1,0 +1,2 @@
+# Конфигурация памяти для PostgreSQL
+shared_buffers = {{ ansible_facts['memtotal_mb'] // 4 }}MB

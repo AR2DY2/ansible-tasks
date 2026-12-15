@@ -1,0 +1,9 @@
+---
+- name: Замер с фактами
+  hosts: web1
+  gather_facts: true
+
+  tasks:
+    - name: Постоянное сообщение
+      ansible.builtin.debug:
+        msg: "Проверка сбора фактов"

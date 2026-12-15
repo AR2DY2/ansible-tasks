@@ -1,0 +1,9 @@
+---
+- name: Замер без фактов
+  hosts: web1
+  gather_facts: false
+
+  tasks:
+    - name: Постоянное сообщение
+      ansible.builtin.debug:
+        msg: "Проверка без сбора фактов"
