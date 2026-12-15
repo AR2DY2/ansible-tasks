@@ -1,0 +1,27 @@
+---
+- name: Установка Git на Debian и RedHat
+  hosts: webservers
+  become: true
+
+  vars:
+    show_details: false
+
+  tasks:
+    - name: Показать дистрибутив (если show_details)
+      ansible.builtin.debug:
+        var: ansible_facts['distribution']
+      when: show_details
+
+    - name: Установить Git (Debian/Ubuntu)
+      ansible.builtin.apt:
+        name: git
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      when: ansible_facts['os_family'] == 'Debian'
+
+    - name: Установить Git (RedHat)
+      ansible.builtin.dnf:
+        name: git
+        state: present
+      when: ansible_facts['os_family'] == 'RedHat'
