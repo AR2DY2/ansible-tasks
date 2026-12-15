@@ -1,0 +1,2 @@
+server_name: web2.example.com
+nginx_port: 8080
