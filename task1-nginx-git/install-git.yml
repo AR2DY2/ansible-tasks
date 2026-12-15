@@ -1,0 +1,10 @@
+---
+- name: Установка Git
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Установить Git
+      ansible.builtin.apt:
+        name: git
+        state: present
